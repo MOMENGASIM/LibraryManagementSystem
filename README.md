@@ -24,6 +24,9 @@ A Library Management System built with Python, designed to manage books, members
 - **Testing Framework:** Pytest
 - **Version Control:** Git
 - **Code Hosting Platform:** GitHub
+- **API Framework:** FastAPI
+- **Database:** PostgreSQL with SQLAlchemy and Alembic
+
 
 ## Project Structure
 ```text
@@ -73,4 +76,20 @@ print(lib.borrow_book(member_id=1, isbn=1001))
 # Return a book
 print(lib.return_book(member_id=1, isbn=1001))
 ```
+
+## Testing
+The core library is covered by 70 pytest tests at 99% coverage.
+ ```bash
+ pytest --cov=library
+ ```
+
+ ## REST API (in progress)
+ A FastAPI + PostgreSQL layer is being built on the refactor/project-structure branch. Books and members CRUD endpoints are done; loans and authentication are next. See the open draft PR for progress.
+ ```bash
+ uvicorn app.main:app --reload
+ ```
+ Requires a .env file with your PostgreSQL settings (DB_USER, DB_PASSWORD, DB_HOST, DB_PORT, DB_NAME).
+
+
+
 
