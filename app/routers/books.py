@@ -71,7 +71,7 @@ def update_book(
 
 
     db.commit()
-    db.refresh()
+    db.refresh(book)
     return book
 
 
